@@ -1,0 +1,10 @@
+{
+  "name": "@escopilot/memory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit", "lint": "tsc -p tsconfig.json --noEmit", "test:manual": "tsx ../../scripts/smoke-test-memory.ts" },
+  "dependencies": { "@escopilot/shared": "workspace:*", "better-sqlite3": "13.2.0" },
+  "devDependencies": { "@types/better-sqlite3": "^7.6.13", "tsx": "^4.19.2", "typescript": "^5.7.2" }
+}

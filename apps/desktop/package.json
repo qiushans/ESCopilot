@@ -1,0 +1,92 @@
+{
+  "name": "@escopilot/desktop",
+  "author": "Emily&Steve",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "E&S Copilot by Emily&Steve - Windows meeting assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "dist": "electron-builder",
+    "package:win:dir": "electron-builder --win --dir --publish never",
+    "package:win:portable": "electron-builder --win portable",
+    "package:win:installer": "electron-builder --win nsis",
+    "package:win:all": "electron-builder --win",
+    "package:win": "electron-builder --win"
+  },
+  "dependencies": {
+    "@escopilot/asr-router": "workspace:*",
+    "@escopilot/audio-capture": "workspace:*",
+    "@escopilot/memory": "workspace:*",
+    "@escopilot/model-router": "workspace:*",
+    "@escopilot/shared": "workspace:*",
+    "better-sqlite3": "13.2.0",
+    "dotenv": "^16.4.7",
+    "lucide-react": "1.96.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "6.4.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "typescript": "^5.7.2",
+    "vite": "8.4.6"
+  },
+  "build": {
+    "appId": "com.emilysteve.escopilot",
+    "productName": "E&S Copilot",
+    "executableName": "ESCopilot",
+    "directories": {
+      "output": "../../release"
+    },
+    "asar": false,
+    "afterPack": "../../scripts/third-party-notices.mjs",
+    "npmRebuild": false,
+    "buildDependenciesFromSource": false,
+    "files": [
+      "out/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "build/icon.ico", "to": "icon.ico" },
+      { "from": "../../LICENSE", "to": "EandS-LICENSE.txt" },
+      {
+        "from": "../../sidecars/win-audio-capture/bin/Release/net8.0-windows/win-x64/publish",
+        "to": "sidecars/win-audio-capture",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "dir",
+        "portable",
+        "nsis"
+      ]
+    },
+    "portable": {
+      "artifactName": "ESCopilot-${version}-${arch}-portable.${ext}"
+    },
+    "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "ESCopilot-${version}-${arch}-setup.${ext}"
+    }
+  }
+}
