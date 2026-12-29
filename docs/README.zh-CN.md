@@ -2,6 +2,8 @@
 
 **Emily&Steve · 澳大利亚**　｜　Windows x64　｜　[English](../README.md)
 
+**[下载 Windows x64 便携版](https://github.com/qiushans/ESCopilot/releases/latest)**：选择文件名以 `win-x64-portable.zip` 结尾的压缩包，完整解压后双击 `ESCopilot.exe`。无需安装 Node.js 或 .NET。程序未签名。[FFmpeg 源码及许可说明](FFMPEG.md)
+
 在英文会议中看懂对方刚说的话，分清哪些事项已经确认、哪些还需要追问。面对面交谈用麦克风，线上会议可选择系统声音。
 
 ![实时会议：逐句译文、滚动大意、风险与英文回复](live.png)

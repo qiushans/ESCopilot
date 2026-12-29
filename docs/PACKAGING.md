@@ -11,13 +11,17 @@ pnpm install --frozen-lockfile
 pnpm audit --audit-level=high
 pnpm typecheck
 pnpm test:offline
-pnpm package:win:zip
-pnpm smoke:package:zip
+pnpm package:win:public
+node scripts/smoke-test-portable-zip.mjs --public
 pnpm smoke:portable:emergency-export-command
-pnpm smoke:package:empty-meeting
+node scripts/smoke-packaged-empty-meeting.mjs --from-zip
 ```
 
-The unpacked program is in `release/win-unpacked`. The portable archive is
+Use Windows Git, curl.exe and tar.exe with network access to GitHub and
+chromium.googlesource.com. The public packaging step checks upstream digests,
+replaces the codec in staging only, and embeds the matching [FFmpeg source](FFMPEG.md).
+Do not publish the local package:win:zip output or release/win-unpacked.
+The public portable archive is
 `release/ESCopilot-<version>-win-x64-portable.zip`. Verify it contains
 `ESCopilot.exe`, the sidecar under `resources/sidecars/win-audio-capture`,
 the license, the emergency command and a blank sample configuration. Never
@@ -39,12 +43,14 @@ continue without it for troubleshooting. CI rejects a failed sidecar build.
    first launch, offline behaviour and emergency recovery on a clean test PC.
    Update the root and desktop package versions together, and the sidecar version
    if it changed. Commit the reviewed files and review the staged scan.
-4. Only after the [distribution review](DISTRIBUTION.md), set repository
-   variable BINARY_DISTRIBUTION_REVIEWED to true and push a matching vX.Y.Z
-   tag. Unset the variable when done. The tag build
+4. After [distribution review](DISTRIBUTION.md), run the workflow on main
+   with the draft option selected. For an existing vX.Y.Z tag push instead,
+   set BINARY_DISTRIBUTION_REVIEWED to true before pushing, then unset it.
+   The release build
    runs all gates again. A separate job verifies the checksum and creates a
    **draft release**. Review [third-party source and signature requirements](DISTRIBUTION.md)
-   before publishing. No publish token is needed in the build.
+   before publishing. Check both ZIPs and SHA256SUMS.txt. The source ZIP
+   must match the copy inside the portable ZIP. No publish token is needed in the build.
    Do not use real API keys or a production user profile in CI.
 
 ## Data recovery

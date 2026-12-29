@@ -10,8 +10,10 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
+import { prepareFFmpeg, sourceName } from "./prepare-ffmpeg.mjs";
 
 const root = process.cwd();
+const distribution = process.argv.includes("--public");
 const packageJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 const version = packageJson.version ?? "0.1.0";
 const releaseDir = path.join(root, "release");
@@ -38,6 +40,7 @@ console.log(`     to ${portableRoot}`);
 cpSync(unpackedDir, portableRoot, { recursive: true });
 
 scrubRuntimeSecretsAndState(portableRoot);
+if (distribution) prepareFFmpeg(portableRoot, releaseDir);
 writeFileSync(path.join(portableRoot, "README_PORTABLE.txt"), portableReadme(), "utf8");
 writeFileSync(path.join(portableRoot, "ESCopilot Emergency Export.cmd"), portableEmergencyExportCmd(), "utf8");
 copyOrCreateEnvExample(portableRoot);
@@ -118,6 +121,9 @@ Required Notice: E&S Copilot by Emily&Steve, Australia.
 Noncommercial use only. See resources/EandS-LICENSE.txt.
 Third-party software retains its own licenses. See resources/THIRD-PARTY-NOTICES.txt,
 LICENSE.electron.txt and LICENSES.chromium.html. Includes FFmpeg under LGPL 2.1 or later.
+${distribution ? `See FFMPEG.md and resources/${sourceName} for the corresponding source.
+The LGPL library may be modified and replaced. Reverse engineering for debugging
+such modifications is permitted. The app license does not restrict library rights.` : "Local test build only. Use package:win:public for redistribution."}
 
 How to run:
 1. Unzip this folder.
