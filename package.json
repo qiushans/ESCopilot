@@ -25,6 +25,7 @@
     "package:win:installer": "pnpm build && pnpm publish:sidecar:win && pnpm --filter @escopilot/desktop package:win:installer",
     "package:win:all": "pnpm build && pnpm publish:sidecar:win && pnpm --filter @escopilot/desktop package:win:all",
     "package:win:zip": "pnpm package:win:dir && node scripts/package-portable-zip.mjs",
+    "package:win:public": "pnpm package:win:dir && node scripts/package-portable-zip.mjs --public",
     "package:win:portable-zip": "pnpm package:win:zip",
     "package:win": "pnpm package:win:all",
     "smoke:llama": "tsx tools/smoke-llama.ts",

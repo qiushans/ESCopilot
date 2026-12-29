@@ -14,7 +14,9 @@ const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
 Object.assign(env, { APPDATA: root, ESCOPILOT_ENV_PATH: path.join(root, ".env"),
   ESCOPILOT_REASONING_PROVIDER: "home-qwen-llamacpp", HOME_LLAMA_BASE_URL: "http://127.0.0.1:1/v1" });
 writeFileSync(env.ESCOPILOT_ENV_PATH, "GROQ_API_KEY=\nOPENAI_API_KEY=\n");
-const child = spawn(path.resolve("release/win-unpacked/ESCopilot.exe"),
+const child = spawn(path.resolve(process.argv.includes("--from-zip")
+  ? "release/portable-zip-test/ESCopilot-portable/ESCopilot.exe"
+  : "release/win-unpacked/ESCopilot.exe"),
   ["--remote-debugging-address=127.0.0.1","--remote-debugging-port=0", `--user-data-dir=${profile}`],
   {cwd:root, env, windowsHide:true, stdio:"ignore"});
 const closed = once(child, "exit");

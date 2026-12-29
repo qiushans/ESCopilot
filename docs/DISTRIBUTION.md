@@ -40,9 +40,10 @@ installer-specific terms separately before releasing an NSIS wrapper.
   and build instructions alongside the download as applicable. The notices
   and a generic upstream link alone are not a source bundle. See the
   [FFmpeg distribution checklist](https://ffmpeg.org/legal.html).
-- Review any codec/patent questions for the intended markets. Until the
-  source review is complete, publish the project source only, not a binary
-  release. CI prepares a draft on version tags. Do not attach personal builds.
+- The public ZIP uses the pinned non-proprietary FFmpeg library. Its [source
+  and build notes](FFMPEG.md), including the original patch series and Opus,
+  must travel with the binary. Recheck revisions, codec and patent questions
+  for intended markets after upgrades. Do not attach personal builds.
 - Review the artifact contents, notices, signatures, checksum and recovery
   test. A SHA-256 checksum alone does not authenticate a publisher.
 
@@ -75,9 +76,9 @@ foreach ($exe in @("$dir/ESCopilot.exe", "$dir/resources/sidecars/win-audio-capt
   if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate -or
       $signature.SignerCertificate.Thumbprint -ne $env:SIGNING_THUMBPRINT) { throw "Unexpected signer or missing timestamp" }
 }
-node scripts/package-portable-zip.mjs
+node scripts/package-portable-zip.mjs --public
 if ($LASTEXITCODE -ne 0) { throw "Archive creation failed" }
-pnpm smoke:package:zip
+node scripts/smoke-test-portable-zip.mjs --public
 ```
 
 Verify the extracted files again, sign any separate installer or portable

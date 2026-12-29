@@ -4,6 +4,8 @@
 
 [简体中文](docs/README.zh-CN.md) · [Privacy & recovery](SECURITY.md) · [Build a release](docs/PACKAGING.md) · [Noncommercial license](LICENSE)
 
+**[Download for Windows x64](https://github.com/qiushans/ESCopilot/releases/latest)** · Choose the portable ZIP, extract the entire folder and open `ESCopilot.exe`. No Node.js or .NET installation required. Unsigned build. [FFmpeg source and notices](docs/FFMPEG.md).
+
 Follow a conversation in Chinese, check what was actually said, and choose how to reply in English. E&S Copilot is a Windows meeting assistant for in-person discussions and online calls.
 
 ![E&S Copilot Live with bilingual transcript, rolling summaries, risk guidance and six reply options](docs/live.png)
@@ -24,7 +26,7 @@ Review decisions, owners, deadlines and open questions. Switch languages or expo
 
 ## Get started on Windows
 
-1. When a release is available, download its Windows x64 portable ZIP and compare its SHA-256 with the release checksum. Extract to a new folder. Builds are unsigned.
+1. Download the Windows x64 portable ZIP (not GitHub's source archive) and compare its SHA-256 with the release checksum. Extract to a new folder. Builds are unsigned.
 2. Open **ESCopilot.exe**. Use a synthetic manual transcript first. No microphone or provider credentials are required to type a note.
 3. In **Settings**, choose your providers. Test their connections before recording. Obtain participants’ consent before capturing or transmitting anything.
 

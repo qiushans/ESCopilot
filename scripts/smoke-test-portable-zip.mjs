@@ -8,6 +8,8 @@ import {
   statSync,
 } from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
+import { sourceName } from "./prepare-ffmpeg.mjs";
 
 const root = process.cwd();
 const zipPath = path.join(root, "release", "ESCopilot-" + JSON.parse(readFileSync("package.json", "utf8")).version + "-win-x64-portable.zip");
@@ -54,6 +56,19 @@ if (!failed) {
 if (!failed) {
   check("ESCopilot.exe", path.join(portableRoot, "ESCopilot.exe"), existsSync(path.join(portableRoot, "ESCopilot.exe")));
   const licensePath = path.join(portableRoot, "resources", "EandS-LICENSE.txt");
+  if (process.argv.includes("--public")) {
+    const bundled = path.join(portableRoot, "resources", sourceName);
+    const external = path.join(root, "release", sourceName);
+    const dll = path.join(portableRoot, "ffmpeg.dll");
+    check("public FFmpeg DLL", dll, existsSync(dll) && createHash("sha256").update(readFileSync(dll)).digest("hex") ===
+      "22996d33741bc8eeea2417d739d22b73fe810647303c14b5843196268c8ba4d7");
+    check("matching FFmpeg source", bundled, existsSync(bundled) && existsSync(external) &&
+      statSync(bundled).size > 10000000 && readFileSync(bundled).equals(readFileSync(external)));
+    for (const name of ["FFMPEG.md", "resources/FFmpeg-LGPL-2.1.txt"]) {
+      const notice = path.join(portableRoot, name);
+      check(name, notice, existsSync(notice) && statSync(notice).size > 1000);
+    }
+  }
   const icon = path.join(portableRoot, "resources", "icon.ico");
   check("01B icon", icon, existsSync(icon) && readFileSync(icon).equals(readFileSync("apps/desktop/build/icon.ico")));
   for (const name of ["LICENSE.electron.txt", "LICENSES.chromium.html"]) {
