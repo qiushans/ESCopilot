@@ -57,7 +57,9 @@ try {
   await until(() => has("Groq key missing"), "missing key warning");
   await until(() => evaluate("document.querySelector('.start-button')?.disabled === false"), "session ready");
   await click("Start");
-  await until(() => has("Recording did not start"), "preflight rejection");
+  // The compact layout hides the sidebar, so body.innerText omits this status.
+  await until(() => evaluate("document.querySelector('.nav-feedback')?.textContent === 'Recording did not start'"), "preflight rejection");
+  assert.equal(await has("Groq key missing"), true);
   assert.equal(await evaluate("window.escopilot.getLivePipelineEvents().then(events=>events.some(e=>e.name==='capture.started'))"), false);
   await evaluate("document.querySelector('.meeting-warning-link').click()");
   await until(() => has("Test Groq API"), "provider settings shortcut");
