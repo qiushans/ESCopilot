@@ -92,7 +92,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.build.outputs.draft_tag }}
         run: |
+          set -euo pipefail
+          ref="refs/tags/$TAG"
+          if [[ "$GITHUB_REF_TYPE" == "branch" ]]; then
+            # Create only: never move or reuse a pre-existing tag on a manual run.
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="$ref" -f sha="$GITHUB_SHA" --silent
+          fi
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/$ref" --jq .sha)
+          [[ "$commit" == "$GITHUB_SHA" ]] || { echo "Tag does not match the built commit"; exit 1; }
           gh release create "$TAG" ESCopilot-*-win-x64-portable.zip FFmpeg-source-*-win-x64.zip SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "E&S Copilot $TAG | Windows x64" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "E&S Copilot $TAG | Windows x64" \
             --notes "Extract the portable ZIP and run ESCopilot.exe. Unsigned build. Bring your own provider credentials. Noncommercial use only for E&S Copilot. FFmpeg (LGPL 2.1 or later) is replaceable; its source and build instructions are embedded and also attached separately."
 
